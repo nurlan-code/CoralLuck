@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoralLuck – Feel the Luck, Ride the Wave | Canada social casino games</title>
+  <meta name="description" content="CoralLuck is a social casino games platform for entertainment purposes only. No real money gambling. 18+ only. Play slots and games with virtual coins. Canada.">
+  <meta name="disclaimer" content="This is a social gaming platform for entertainment purposes only. No real money gambling. 18+ only.">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <style>
+    :root {
+      --coral: #FF7F6E;
+      --coral-dark: #E85D4C;
+      --turquoise: #40E0D0;
+      --ocean: #1E90FF;
+      --sandy: #F5E6D3;
+      --palm: #2D5A27;
+      --glass: rgba(255,255,255,0.12);
+      --glass-border: rgba(255,255,255,0.2);
+      --text: #2C3E50;
+      --text-light: #5B6B7A;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(165deg, #E8F6F4 0%, #F5E6D3 40%, #FFF8F0 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .wave-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%2340E0D0' fill-opacity='0.08' d='M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,138.7C672,128,768,160,864,165.3C960,171,1056,149,1152,138.7C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom;
+      background-size: cover;
+    }
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--glass); backdrop-filter: blur(12px);
+      padding: 0.75rem 5%; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .logo { display: flex; align-items: center; text-decoration: none; color: var(--text); gap: 0.5rem; }
+    .logo img { height: 44px; width: auto; }
+    .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: var(--text); padding: 0.5rem 0.85rem; border-radius: 999px;
+      font-weight: 500; font-size: 0.95rem; transition: all 0.3s ease;
+    }
+    .nav-links a:hover {
+      background: linear-gradient(135deg, var(--coral), var(--turquoise));
+      color: #fff; box-shadow: 0 4px 14px rgba(255,127,110,0.35);
+    }
+    .nav-drop { position: relative; display: inline-block; }
+    .nav-drop .sub { display: none; position: absolute; top: 100%; left: 0; margin-top: 0;
+      background: rgba(255,255,255,0.98); border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+      min-width: 200px; padding: 0.5rem; border: 1px solid var(--glass-border); z-index: 200;
+    }
+    .nav-drop .sub.open { display: block; }
+    .nav-drop .sub a { display: block; padding: 0.6rem 1rem; border-radius: 8px; }
+    .disclaimer-bar {
+      background: linear-gradient(90deg, var(--palm), #3d7a35);
+      color: #fff; text-align: center; padding: 0.5rem 1rem; font-size: 0.85rem;
+    }
+    .disclaimer-bar strong { text-decoration: underline; }
+    .hero {
+      padding: 4rem 5% 3rem; text-align: center; position: relative;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--coral), var(--ocean)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero .tagline { font-size: 1.2rem; color: var(--text-light); margin-bottom: 1.5rem; }
+    .hero-cta {
+      display: inline-flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    }
+    .btn {
+      padding: 0.9rem 1.8rem; border-radius: 999px; font-weight: 600; text-decoration: none;
+      transition: all 0.3s ease; border: none; cursor: pointer; font-size: 1rem;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--coral), var(--coral-dark)); color: #fff; box-shadow: 0 6px 20px rgba(232,93,76,0.4); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,93,76,0.5); }
+    .btn-secondary { background: var(--glass); color: var(--text); border: 2px solid var(--turquoise); }
+    .btn-secondary:hover { background: var(--turquoise); color: #fff; }
+    .section { padding: 3rem 5%; max-width: 1200px; margin: 0 auto; }
+    .section h2 { font-size: 1.75rem; margin-bottom: 1.5rem; color: var(--palm); }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
+    .why-card { background: rgba(255,255,255,0.6); backdrop-filter: blur(8px); border-radius: 16px; padding: 1.5rem; border: 1px solid var(--glass-border); text-align: center; transition: all 0.3s; }
+    .why-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); border-color: var(--turquoise); }
+    .why-card .icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .why-card h3 { font-size: 1.1rem; color: var(--palm); margin-bottom: 0.5rem; }
+    .why-card p { font-size: 0.9rem; color: var(--text-light); }
+    .steps-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .step { text-align: center; position: relative; }
+    .step .num { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--coral), var(--turquoise)); color: #fff; font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+    .step h3 { font-size: 1.15rem; color: var(--text); margin-bottom: 0.5rem; }
+    .step p { font-size: 0.9rem; color: var(--text-light); }
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--glass); backdrop-filter: blur(8px); border-radius: 16px;
+      overflow: hidden; border: 1px solid var(--glass-border); transition: all 0.35s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); border-color: var(--turquoise); }
+    .card-img {
+      height: 160px; background: linear-gradient(145deg, var(--turquoise), var(--ocean));
+      display: flex; align-items: center; justify-content: center; font-size: 3rem; color: rgba(255,255,255,0.9);
+    }
+    .card-body { padding: 1.25rem; }
+    .card-body h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text); }
+    .card-body p { font-size: 0.9rem; color: var(--text-light); }
+    .events-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+    .event-card { background: #fff; border-radius: 16px; padding: 1.5rem; border: 1px solid #eee; box-shadow: 0 6px 20px rgba(0,0,0,0.05); }
+    .event-card h3 { color: var(--coral-dark); margin-bottom: 0.5rem; }
+    .event-card p { margin-bottom: 1rem; }
+    .event-card .btn-primary { margin-top: 0.75rem; display: inline-block; }
+    .daily-bonus {
+      background: linear-gradient(135deg, var(--coral), var(--ocean)); color: #fff;
+      border-radius: 20px; padding: 2rem; text-align: center; margin: 2rem 0;
+      box-shadow: 0 12px 40px rgba(255,127,110,0.3);
+    }
+    .daily-bonus h2 { color: #fff; margin-bottom: 0.5rem; }
+    .daily-bonus p { margin-bottom: 1.5rem; }
+    .footer {
+      background: linear-gradient(180deg, #E8DDD0 0%, #DDD0C0 100%); padding: 2.5rem 5%;
+      margin-top: 3rem; border-top: 3px solid var(--coral);
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; flex-wrap: wrap; gap: 2rem; align-items: center; text-align: center; }
+    .footer-inner > div:first-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+    .footer a { color: var(--palm); text-decoration: none; font-size: 0.9rem; }
+    .footer-inner > div:first-child a { margin-right: 0; }
+    .footer a:hover { text-decoration: underline; }
+    .footer p { font-size: 0.85rem; color: var(--text-light); margin-top: 0; text-align: center; }
+    .ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.35rem; display: inline-block; }
+    .section h2 .ico, .page-title h1 .ico { width: 1.4rem; height: 1.4rem; margin-right: 0.5rem; vertical-align: -0.35rem; }
+    .footer .ico { width: 1rem; height: 1rem; margin-right: 0.25rem; vertical-align: -0.15rem; }
+    .menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text); padding: 0.5rem; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: linear-gradient(180deg, #2d1b4e 0%, #1a0f2e 100%); border-radius: 24px; max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.4); border: 2px solid #ffd700; padding: 1.5rem 1.75rem; }
+    .modal-box h3 { padding: 0 0 0.75rem; color: #ffd700; font-size: 1.35rem; display: flex; align-items: center; gap: 0.6rem; }
+    .modal-box p { padding: 0 0 1rem; color: #fff; font-size: 0.95rem; line-height: 1.65; }
+    .modal-box a { color: #e8b923; text-decoration: underline; }
+    .modal-box a:hover { color: #ffd700; }
+    .modal-box .modal-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
+    .modal-box .btn { margin: 0; }
+    .modal-box .btn-accent { background: #ffd700; color: #1a0f2e; font-weight: 700; }
+    .modal-box .btn-outline { background: transparent; color: #fff; border: 2px solid #ffd700; }
+    .modal-box .btn-outline:hover { background: rgba(255,215,0,0.15); }
+    .modal-18-icon { width: 48px; height: 48px; border: 3px solid #c0392b; border-radius: 50%; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.25rem; color: #1a0f2e; position: relative; flex-shrink: 0; }
+    .modal-18-icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 120%; height: 3px; background: #c0392b; transform: translate(-50%, -50%) rotate(-45deg); }
+    .modal-cookie-icon { font-size: 2rem; }
+    .footer-inner .responsible-links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin: 1rem 0; }
+    .footer-inner .responsible-links a { display: inline-block; background: linear-gradient(145deg, #2d5a27, #3d7a35); color: #fff; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-right: 0; text-decoration: none; border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease; }
+    .footer-inner .responsible-links a:hover { background: linear-gradient(145deg, #3d7a35, #2d5a27); transform: translateY(-2px); text-decoration: none; }
+    @media (max-width: 768px) {
+      .menu-btn { display: block; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; right: 5%; background: rgba(255,255,255,0.98); border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); padding: 0.5rem; min-width: 200px; border: 1px solid var(--glass-border); }
+      .nav-links.open { display: flex; }
+      .nav-drop .sub { position: static; box-shadow: none; margin-top: 0; display: none; }
+      .nav-drop.open .sub { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wave-bg"></div>
+  <div class="disclaimer-bar">This is a social gaming platform for entertainment purposes only. No real money gambling. 18+ only.</div>
+  <div class="modal-overlay" id="ageModal" role="dialog" aria-labelledby="ageModalTitle" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="ageModalTitle"><span class="modal-18-icon" aria-hidden="true">18</span> Age Verification</h3>
+      <p>You must be 18 years or older to access this Social Casino Games platform. This platform is for entertainment purposes only. Virtual coins only.</p>
+      <p><strong>Are you 18 years or older?</strong></p>
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-accent" id="ageYes">Yes, I am 18+</button>
+        <button type="button" class="btn btn-outline" id="ageNo">No, I am under 18</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="cookieModal" role="dialog" aria-labelledby="cookieModalTitle" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="cookieModalTitle"><span class="modal-cookie-icon" aria-hidden="true">🍪</span> Cookie Policy</h3>
+      <p>We use cookies to enhance your experience, analyze site usage, and assist in our marketing efforts. By clicking &quot;Accept&quot;, you consent to our use of cookies.</p>
+      <p>You can learn more about our cookie policy in our <a href="privacy.html">Privacy Policy</a>.</p>
+      <div class="modal-buttons">
+        <button type="button" class="btn btn-accent" id="cookieAccept">Accept</button>
+        <button type="button" class="btn btn-outline" id="cookieDecline">Decline</button>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="CoralLuck"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+      <a href="slots.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/></svg>Slots</a>
+      <span class="nav-drop">
+        <a href="events.html" class="nav-drop-btn" id="navDropBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Events</a>
+        <div class="sub" id="navDropSub">
+          <a href="events.html">All Events</a>
+          <a href="beach-party.html">Beach Party</a>
+          <a href="treasure-hunt.html">Treasure Hunt</a>
+        </div>
+      </span>
+      <a href="lounge.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Lounge</a>
+      <a href="contact.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a>
+    </div>
+  </nav>
+  <header class="hero">
+    <h1>Feel the Luck, Ride the Wave</h1>
+    <p class="tagline">Canada's tropical social casino games — play for fun with virtual coins. No real money.</p>
+    <p style="max-width:560px;margin:0 auto 1.25rem;font-size:0.95rem;color:var(--text-light);">Social casino games are for entertainment only: spin slots, join events, and earn virtual rewards. No deposits, no payouts. Just fun.</p>
+    <div class="hero-cta">
+      <a href="slots.html" class="btn btn-primary">Play Slots</a>
+      <a href="events.html" class="btn btn-secondary">View Events</a>
+    </div>
+  </header>
+  <section class="section">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2D5A27" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="6" cy="12" r="1.5" fill="#FF7F6E"/><circle cx="12" cy="12" r="1.5" fill="#40E0D0"/><circle cx="18" cy="12" r="1.5" fill="#1E90FF"/></svg>Featured Slots</h2>
+    <div class="slot-grid">
+      <div class="card"><div class="card-img">🎰</div><div class="card-body"><h3>Tropical Reels</h3><p>Classic fruit & palm vibes. Spin for virtual coins.</p></div></div>
+      <div class="card"><div class="card-img">🌴</div><div class="card-body"><h3>Palm Paradise</h3><p>Beach-themed reels with daily bonus rounds.</p></div></div>
+      <div class="card"><div class="card-img">🏴‍☠️</div><div class="card-body"><h3>Treasure Cove</h3><p>Adventure slots — hunt for chests, not cash.</p></div></div>
+      <div class="card"><div class="card-img">🍒</div><div class="card-body"><h3>Cherry Blast</h3><p>Traditional 3-reel classic slots. Virtual fun only.</p></div></div>
+      <div class="card"><div class="card-img">🌺</div><div class="card-body"><h3>Island Bloom</h3><p>Floral tropical themes and bonus rounds.</p></div></div>
+      <div class="card"><div class="card-img">🗺️</div><div class="card-body"><h3>Explorer's Quest</h3><p>Map-style missions and adventure spins.</p></div></div>
+    </div>
+    <p style="text-align:center;margin-top:1.5rem;"><a href="slots.html" class="btn btn-primary">View All Slots</a></p>
+  </section>
+  <section class="section">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2D5A27" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Why Choose CoralLuck</h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="icon">🛡️</div><h3>Safe & Fun</h3><p>100% entertainment. No real money gambling. Virtual coins only. Play worry-free.</p></div>
+      <div class="why-card"><div class="icon">🇨🇦</div><h3>Canada Focused</h3><p>Built for Canadian players. Clear policies, responsible gaming, and local support.</p></div>
+      <div class="why-card"><div class="icon">🎁</div><h3>Daily Rewards</h3><p>Free virtual coins every day. No purchase needed. Events and bonuses for all.</p></div>
+      <div class="why-card"><div class="icon">🌊</div><h3>Tropical Vibes</h3><p>Beach, palm, ocean themes. Relaxed atmosphere for social casino games.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#2D5A27" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>How It Works</h2>
+    <div class="steps-row">
+      <div class="step"><div class="num">1</div><h3>Sign Up Free</h3><p>Create your account in seconds. No deposit or payment required.</p></div>
+      <div class="step"><div class="num">2</div><h3>Get Coins</h3><p>Claim daily bonuses, join events, and earn virtual coins for gameplay.</p></div>
+      <div class="step"><div class="num">3</div><h3>Play & Enjoy</h3><p>Spin slots, complete challenges, and have fun. Entertainment only.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="daily-bonus">
+      <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:1.5rem;height:1.5rem;vertical-align:-0.4rem;margin-right:0.5rem"><path d="M20 12V8H4v4"/><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M12 10v4"/><path d="M10 12h4"/></svg>Daily Bonus</h2>
+      <p>Log in every day to claim free virtual coins. No purchase required.</p>
+      <a href="slots.html" class="btn btn-secondary" style="color:#fff;border-color:#fff">Claim Bonus</a>
+    </div>
+  </section>
+  <section class="section">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#E85D4C" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Events</h2>
+    <div class="events-row">
+      <div class="event-card"><h3>Beach Party</h3><p>Summer challenges and limited-time virtual rewards. Part of our social casino games events.</p><a href="beach-party.html" class="btn btn-primary">Join</a></div>
+      <div class="event-card"><h3>Treasure Hunt</h3><p>Daily missions and treasure chest animations. Earn coins in our social casino games.</p><a href="treasure-hunt.html" class="btn btn-primary">Explore</a></div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:0">
+    <h2 style="text-align:center;margin-bottom:1rem;">Explore More</h2>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;">
+      <a href="slots.html" class="btn btn-primary">Play Slots</a>
+      <a href="events.html" class="btn btn-secondary">View Events</a>
+      <a href="lounge.html" class="btn btn-secondary">Visit Lounge</a>
+      <a href="about.html" class="btn btn-secondary">About Us</a>
+    </div>
+    <p style="text-align:center;color:var(--text-light);font-size:0.9rem;max-width:720px;margin:2rem auto 0;">CoralLuck offers social casino games for Canadian players. All games use virtual currency only. No real money gambling. 18+.</p>
+  </section>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="terms.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Terms</a>
+        <a href="privacy.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Privacy</a>
+        <a href="support.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Support</a>
+        <a href="responsible-gaming.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Responsible Gaming</a>
+        <a href="canada-policy.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 6 6 10 6 14c0 4.4 2.7 8 6 8s6-3.6 6-8c0-4-2-8-6-12z"/></svg>Canada Policy</a>
+        <a href="about.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a>
+      </div>
+      <div class="responsible-links">
+        <a href="https://responsiblegambling.org/for-the-public/problem-gambling-help/help-for-canadians/" target="_blank" rel="noopener">Problem Gambling Helpline Canada</a>
+        <a href="https://responsiblegambling.org/" target="_blank" rel="noopener">Responsible Gambling Canada</a>
+        <a href="https://www.canada.ca/en/health-canada/services/substance-use/problem-gambling.html" target="_blank" rel="noopener">Health Canada – Gambling &amp; Addiction</a>
+      </div>
+      <p>&copy; CoralLuck. Social casino games for Canada. Entertainment only. No real money.</p>
+    </div>
+  </footer>
+  <script>
+    (function(){
+      var nav = document.querySelector('.navbar');
+      window.addEventListener('scroll', function(){ nav.style.background = window.scrollY > 40 ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.12)'; });
+      var btn = document.getElementById('menuBtn');
+      var links = document.getElementById('navLinks');
+      if (btn && links) btn.addEventListener('click', function(){ links.classList.toggle('open'); });
+      var dropBtn = document.getElementById('navDropBtn');
+      var dropSub = document.getElementById('navDropSub');
+      if (dropBtn && dropSub) {
+        dropBtn.addEventListener('click', function(e){ e.preventDefault(); dropSub.classList.toggle('open'); });
+        document.addEventListener('click', function(e){ if (!e.target.closest('.nav-drop')) dropSub.classList.remove('open'); });
+      }
+      var ageOk = sessionStorage.getItem('coralLuck_age_ok');
+      var cookieOk = sessionStorage.getItem('coralLuck_cookie_ok');
+      var ageModal = document.getElementById('ageModal');
+      var cookieModal = document.getElementById('cookieModal');
+      function showCookieModal() {
+        if (ageModal) ageModal.classList.remove('show');
+        if (cookieModal && !cookieOk) cookieModal.classList.add('show');
+      }
+      if (!ageOk && ageModal) {
+        ageModal.classList.add('show');
+        document.getElementById('ageYes') && document.getElementById('ageYes').addEventListener('click', function() {
+          sessionStorage.setItem('coralLuck_age_ok', '1');
+          showCookieModal();
+        });
+        document.getElementById('ageNo') && document.getElementById('ageNo').addEventListener('click', function() {
+          ageModal.classList.remove('show');
+        });
+      } else if (!cookieOk) {
+        showCookieModal();
+      }
+      function closeCookieModal() {
+        if (cookieModal) cookieModal.classList.remove('show');
+        sessionStorage.setItem('coralLuck_cookie_ok', '1');
+      }
+      document.getElementById('cookieAccept') && document.getElementById('cookieAccept').addEventListener('click', closeCookieModal);
+      document.getElementById('cookieDecline') && document.getElementById('cookieDecline').addEventListener('click', closeCookieModal);
+    })();
+  </script>
+</body>
+</html>

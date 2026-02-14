@@ -1,0 +1,21 @@
+<svg width="220" height="56" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56">
+  <defs>
+    <linearGradient id="coral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF7F6E"/>
+      <stop offset="100%" style="stop-color:#E85D4C"/>
+    </linearGradient>
+    <linearGradient id="turq" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#40E0D0"/>
+      <stop offset="100%" style="stop-color:#2BB5AA"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Wave + coral shape -->
+  <path d="M12 28 Q18 18 28 28 Q38 38 48 28 L48 42 L12 42 Z" fill="url(#coral)" filter="url(#soft)" opacity="0.95"/>
+  <circle cx="30" cy="28" r="8" fill="url(#turq)" opacity="0.9"/>
+  <text x="62" y="32" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="url(#coral)">CoralLuck</text>
+  <text x="62" y="46" font-family="Arial, sans-serif" font-size="11" fill="#5B8A82">Feel the Luck, Ride the Wave — Social casino games</text>
+</svg>

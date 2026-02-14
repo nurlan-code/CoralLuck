@@ -1,0 +1,8 @@
+# CoralLuck – Social casino games (entertainment only, no real money)
+# https://www.robotstxt.org/
+
+User-agent: *
+Allow: /
+
+# Sitemap (canonical URL – replace with your real domain if different)
+Sitemap: https://www.coralluck.com/sitemap.xml

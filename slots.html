@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slots | CoralLuck Canada social casino games</title>
+  <meta name="description" content="Play slots in our social casino games for fun. Virtual coins only. No real money. Classic, Tropical and Adventure categories.">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <style>
+    :root { --coral: #FF7F6E; --coral-dark: #E85D4C; --turquoise: #40E0D0; --ocean: #1E90FF; --sandy: #F5E6D3; --palm: #2D5A27; --glass: rgba(255,255,255,0.12); --glass-border: rgba(255,255,255,0.2); --text: #2C3E50; --text-light: #5B6B7A; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: linear-gradient(165deg, #E8F6F4 0%, #F5E6D3 50%, #FFF8F0 100%); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    .disclaimer-bar { background: linear-gradient(90deg, var(--palm), #3d7a35); color: #fff; text-align: center; padding: 0.5rem 1rem; font-size: 0.85rem; }
+    .navbar { position: sticky; top: 0; z-index: 100; background: var(--glass); backdrop-filter: blur(12px); padding: 0.75rem 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--glass-border); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .logo { display: flex; align-items: center; text-decoration: none; color: var(--text); }
+    .logo img { height: 44px; width: auto; }
+    .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text); padding: 0.5rem 0.85rem; border-radius: 999px; font-weight: 500; transition: all 0.3s ease; }
+    .nav-links a:hover { background: linear-gradient(135deg, var(--coral), var(--turquoise)); color: #fff; box-shadow: 0 4px 14px rgba(255,127,110,0.35); }
+.nav-links a { font-size: 0.95rem; }
+    .nav-drop { position: relative; display: inline-block; }
+    .nav-drop .sub { display: none; position: absolute; top: 100%; left: 0; margin-top: 0; background: rgba(255,255,255,0.98); border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); min-width: 200px; padding: 0.5rem; border: 1px solid var(--glass-border); z-index: 200; }
+    .nav-drop .sub.open { display: block; }
+    .nav-drop .sub a { display: block; padding: 0.6rem 1rem; border-radius: 8px; }
+    .page-title { padding: 2rem 5% 1rem; text-align: center; }
+    .page-title h1 { font-size: 2rem; color: var(--palm); margin-bottom: 0.5rem; }
+    .tabs { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; padding: 0 5% 1.5rem; }
+    .tabs button { padding: 0.6rem 1.2rem; border-radius: 999px; border: 2px solid var(--turquoise); background: #fff; color: var(--text); font-weight: 600; cursor: pointer; transition: all 0.3s; }
+    .tabs button:hover, .tabs button.active { background: var(--turquoise); color: #fff; }
+    .section { padding: 0 5% 3rem; max-width: 1200px; margin: 0 auto; }
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .card { background: var(--glass); backdrop-filter: blur(8px); border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); transition: all 0.35s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    .card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+    .card-img { height: 160px; background: linear-gradient(145deg, var(--turquoise), var(--ocean)); display: flex; align-items: center; justify-content: center; font-size: 3.5rem; color: rgba(255,255,255,0.95); position: relative; overflow: hidden; }
+    .card-img .play-icon { position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; font-size: 3rem; }
+    .card:hover .play-icon { opacity: 1; }
+    .card-body { padding: 1.25rem; }
+    .card-body h3 { font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--text); }
+    .card-body p { font-size: 0.9rem; color: var(--text-light); }
+    .btn { padding: 0.6rem 1.2rem; border-radius: 999px; font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.3s; border: none; cursor: pointer; font-size: 0.95rem; }
+    .btn-primary { background: linear-gradient(135deg, var(--coral), var(--coral-dark)); color: #fff; }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .footer { background: linear-gradient(180deg, #E8DDD0 0%, #DDD0C0 100%); padding: 2rem 5%; margin-top: 2rem; border-top: 3px solid var(--coral); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; flex-wrap: wrap; gap: 2rem; align-items: center; text-align: center; }
+    .footer-inner > div:first-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+    .footer a { color: var(--palm); text-decoration: none; font-size: 0.9rem; }
+    .footer-inner > div:first-child a { margin-right: 0; }
+    .footer p { font-size: 0.85rem; color: var(--text-light); margin-top: 0; text-align: center; }
+    .footer-inner .responsible-links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin: 1rem 0; }
+    .footer-inner .responsible-links a { display: inline-block; background: linear-gradient(145deg, #2d5a27, #3d7a35); color: #fff; padding: 0.5rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-right: 0; text-decoration: none; border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease; }
+    .footer-inner .responsible-links a:hover { background: linear-gradient(145deg, #3d7a35, #2d5a27); transform: translateY(-2px); text-decoration: none; }
+    .ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.35rem; display: inline-block; }
+    .footer .ico { width: 1rem; height: 1rem; margin-right: 0.25rem; vertical-align: -0.15rem; }
+    .game-container { background: rgba(0, 0, 0, 0.5); border-radius: 20px; padding: 20px; margin: 2rem 0; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); border: 2px solid #ffd700; }
+    .game-wrapper { position: relative; width: 100%; height: 0; padding-bottom: 56.25%; border-radius: 15px; overflow: hidden; background: #000; }
+    .game-iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 15px; }
+    .loading-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1a1a2e, #16213e); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; border-radius: 15px; }
+    .loading-spinner { width: 50px; height: 50px; border: 5px solid rgba(255, 215, 0, 0.3); border-top: 5px solid #ffd700; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .loading-text { color: #ffd700; font-size: 1.2rem; font-weight: bold; }
+    .game-controls { display: flex; justify-content: center; gap: 1rem; margin: 2rem 0; flex-wrap: wrap; }
+    .control-button { background: linear-gradient(145deg, #34495e, #2c3e50); color: white; border: 2px solid #ffd700; padding: 12px 24px; border-radius: 25px; cursor: pointer; font-weight: bold; transition: all 0.3s ease; text-decoration: none; display: inline-block; }
+    .control-button:hover { background: linear-gradient(145deg, #ffd700, #f39c12); color: #000; transform: translateY(-2px); }
+    #fullscreenOverlay { position: fixed; inset: 0; background: #000; z-index: 9998; display: none; flex-direction: column; align-items: center; justify-content: center; }
+    #fullscreenOverlay.active { display: flex; }
+    #fullscreenOverlay .game-iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    #fullscreenOverlay .close-fs { position: absolute; top: 1rem; right: 1rem; z-index: 10; background: #ffd700; color: #000; border: none; padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer; font-weight: bold; }
+    .menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text); padding: 0.5rem; }
+    @media (max-width: 768px) { .menu-btn { display: block; } .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; right: 5%; background: rgba(255,255,255,0.98); border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.12); padding: 0.5rem; min-width: 200px; border: 1px solid var(--glass-border); } .nav-links.open { display: flex; } .nav-drop .sub { position: static; box-shadow: none; margin-top: 0; display: none; } .nav-drop.open .sub { display: block; } }
+  </style>
+</head>
+<body>
+  <div class="disclaimer-bar">CoralLuck is a social casino games platform for entertainment purposes only. <strong>No real money gambling.</strong></div>
+  <nav class="navbar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="CoralLuck"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</a>
+      <a href="slots.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="6" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="18" cy="12" r="1.5" fill="currentColor"/></svg>Slots</a>
+      <span class="nav-drop">
+        <a href="events.html" class="nav-drop-btn" id="navDropBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Events</a>
+        <div class="sub" id="navDropSub">
+          <a href="events.html">All Events</a>
+          <a href="beach-party.html">Beach Party</a>
+          <a href="treasure-hunt.html">Treasure Hunt</a>
+        </div>
+      </span>
+      <a href="lounge.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Lounge</a>
+      <a href="contact.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact</a>
+    </div>
+  </nav>
+  <div class="page-title">
+    <h1>Slots</h1>
+    <p>Play social casino games for fun with virtual coins. Choose a category below.</p>
+    <p style="font-size:0.9rem;color:var(--text-light);margin-top:0.5rem;">All slots use virtual currency only. No deposits. No real money winnings.</p>
+  </div>
+  <section class="section">
+    <div class="game-container">
+      <div class="game-wrapper">
+        <div class="loading-overlay" id="loadingOverlay">
+          <div class="loading-spinner"></div>
+          <div class="loading-text">Loading Olympus Wins...</div>
+        </div>
+        <iframe id="gameFrame" class="game-iframe" src="https://asccw.playngonetwork.com/casino/ContainerLauncher?pid=2&gid=poweroflove&lang=en_GB&practice=1&channel=desktop&demo=2" allow="fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="game-controls">
+      <button type="button" class="control-button" onclick="refreshGame()">Refresh Game</button>
+      <button type="button" class="control-button" onclick="toggleFullscreen()">Fullscreen</button>
+      <button type="button" class="control-button" id="soundBtn" onclick="toggleSound()">Sound</button>
+    </div>
+  </section>
+  <div id="fullscreenOverlay">
+    <iframe id="fullscreenFrame" class="game-iframe" allow="fullscreen" allowfullscreen></iframe>
+    <button type="button" class="close-fs" onclick="exitFullscreen()" aria-label="Exit fullscreen">Exit Fullscreen</button>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-cat="all">All</button>
+    <button class="tab-btn" data-cat="classic">Classic</button>
+    <button class="tab-btn" data-cat="tropical">Tropical</button>
+    <button class="tab-btn" data-cat="adventure">Adventure</button>
+  </div>
+  <section class="section">
+    <div class="slot-grid" id="slotGrid">
+      <div class="card" data-cat="classic"><div class="card-img">🎰<span class="play-icon">▶</span></div><div class="card-body"><h3>Golden Fruits</h3><p>Classic fruit symbols. Virtual coins only.</p><a href="#" class="btn btn-primary" style="margin-top:0.5rem">Play Demo</a></div></div>
+      <div class="card" data-cat="tropical"><div class="card-img">🌴<span class="play-icon">▶</span></div><div class="card-body"><h3>Palm Paradise</h3><p>Beach reels & sunny vibes.</p><a href="#" class="btn btn-primary" style="margin-top:0.5rem">Play Demo</a></div></div>
+      <div class="card" data-cat="adventure"><div class="card-img">🏴‍☠️<span class="play-icon">▶</span></div><div class="card-body"><h3>Treasure Cove</h3><p>Pirate-themed adventure slots.</p><a href="#" class="btn btn-primary" style="margin-top:0.5rem">Play Demo</a></div></div>
+      <div class="card" data-cat="classic"><div class="card-img">🍒<span class="play-icon">▶</span></div><div class="card-body"><h3>Cherry Blast</h3><p>Traditional 3-reel fun.</p><a href="#" class="btn btn-primary" style="margin-top:0.5rem">Play Demo</a></div></div>
+      <div class="card" data-cat="tropical"><div class="card-img">🌺<span class="play-icon">▶</span></div><div class="card-body"><h3>Island Bloom</h3><p>Floral & tropical bonus rounds.</p><a href="#" class="btn btn-primary" style="margin-top:0.5rem">Play Demo</a></div></div>
+      <div class="card" data-cat="adventure"><div class="card-img">🗺️<span class="play-icon">▶</span></div><div class="card-body"><h3>Explorer's Quest</h3><p>Map-style spins & missions.</p><a href="#" class="btn btn-primary" style="margin-top:0.5rem">Play Demo</a></div></div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+      <a href="terms.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Terms</a>
+      <a href="privacy.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Privacy</a>
+      <a href="support.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Support</a>
+      <a href="responsible-gaming.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Responsible Gaming</a>
+      <a href="canada-policy.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 6 6 10 6 14c0 4.4 2.7 8 6 8s6-3.6 6-8c0-4-2-8-6-12z"/></svg>Canada Policy</a>
+      <a href="about.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a>
+      </div>
+      <div class="responsible-links">
+        <a href="https://responsiblegambling.org/for-the-public/problem-gambling-help/help-for-canadians/" target="_blank" rel="noopener">Problem Gambling Helpline Canada</a>
+        <a href="https://responsiblegambling.org/" target="_blank" rel="noopener">Responsible Gambling Canada</a>
+        <a href="https://www.canada.ca/en/health-canada/services/substance-use/problem-gambling.html" target="_blank" rel="noopener">Health Canada – Gambling &amp; Addiction</a>
+      </div>
+      <p>&copy; CoralLuck. Social casino games for Canada. Entertainment only. No real money.</p>
+    </div>
+  </footer>
+  <script>
+    (function(){ var nav=document.querySelector('.navbar'); var dropBtn=document.getElementById('navDropBtn'); var dropSub=document.getElementById('navDropSub'); if(dropBtn&&dropSub){ dropBtn.addEventListener('click',function(e){ e.preventDefault(); dropSub.classList.toggle('open'); }); document.addEventListener('click',function(e){ if(!e.target.closest('.nav-drop')) dropSub.classList.remove('open'); }); } var btn=document.getElementById('menuBtn'); var links=document.getElementById('navLinks'); if(btn&&links){ btn.addEventListener('click',function(){ links.classList.toggle('open'); }); } if(btn&&links&&nav){ document.addEventListener('click',function(e){ if(!nav.contains(e.target)&&links.classList.contains('open')) links.classList.remove('open'); }); } })();
+    document.querySelectorAll('.tab-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        this.classList.add('active');
+        var cat = this.getAttribute('data-cat');
+        document.querySelectorAll('.card').forEach(function(card){
+          var c = card.getAttribute('data-cat');
+          card.style.display = (cat === 'all' || c === cat) ? 'block' : 'none';
+        });
+      });
+    });
+    var gameLoaded = false;
+    var soundEnabled = true;
+    document.getElementById('gameFrame').addEventListener('load', function() {
+      setTimeout(function() {
+        var el = document.getElementById('loadingOverlay');
+        if (el) el.style.display = 'none';
+        gameLoaded = true;
+      }, 2000);
+    });
+    function refreshGame() {
+      var gameFrame = document.getElementById('gameFrame');
+      var loadingOverlay = document.getElementById('loadingOverlay');
+      if (loadingOverlay) loadingOverlay.style.display = 'flex';
+      gameLoaded = false;
+      if (gameFrame) gameFrame.src = gameFrame.src;
+    }
+    function toggleFullscreen() {
+      var overlay = document.getElementById('fullscreenOverlay');
+      var fullscreenFrame = document.getElementById('fullscreenFrame');
+      var originalFrame = document.getElementById('gameFrame');
+      if (overlay) overlay.classList.add('active');
+      if (fullscreenFrame && originalFrame) fullscreenFrame.src = originalFrame.src;
+      if (overlay && overlay.requestFullscreen) overlay.requestFullscreen();
+      else if (overlay && overlay.webkitRequestFullscreen) overlay.webkitRequestFullscreen();
+      else if (overlay && overlay.msRequestFullscreen) overlay.msRequestFullscreen();
+    }
+    function exitFullscreen() {
+      var overlay = document.getElementById('fullscreenOverlay');
+      if (overlay) overlay.classList.remove('active');
+      if (document.exitFullscreen) document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      else if (document.msExitFullscreen) document.msExitFullscreen();
+    }
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') exitFullscreen(); });
+    document.addEventListener('fullscreenchange', function() { if (!document.fullscreenElement) exitFullscreen(); });
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      var btn = document.getElementById('soundBtn');
+      if (btn) btn.textContent = soundEnabled ? 'Sound' : 'Sound';
+      try {
+        var gf = document.getElementById('gameFrame');
+        if (gf && gf.contentWindow) gf.contentWindow.postMessage({ action: 'toggleSound', enabled: soundEnabled }, '*');
+      } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      var style = document.createElement('style');
+      style.textContent = '@keyframes floatUp { 0% { opacity: 1; transform: translateY(0) rotate(0deg); } 100% { opacity: 0; transform: translateY(-100vh) rotate(360deg); } }';
+      document.head.appendChild(style);
+    });
+    window.addEventListener('message', function(event) {
+      if (event.data && event.data.type === 'gameError') {
+        var el = document.getElementById('loadingOverlay');
+        if (el) el.innerHTML = '<div style="text-align:center;"><div style="font-size:3rem;margin-bottom:1rem;">&#9888;</div><div style="color:#dc3545;font-size:1.2rem;margin-bottom:1rem;">Game Loading Error</div><button onclick="refreshGame()" class="control-button">Try Again</button></div>';
+      }
+    });
+  </script>
+</body>
+</html>
